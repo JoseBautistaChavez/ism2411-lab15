@@ -17,7 +17,7 @@ print(df.groupby("region")["revenue"].sum().reset_index())
 by_region = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending = False)
 print(by_region)
 plt.figure(figsize=(10,5))
-plt.bar(by_region["region"], by_region["revenue"], color = "#fbbf24")
+plt.bar(by_region["region"], by_region["revenue"], color = "#006747")
 plt.title("Total Revenue by Region")
 plt.ylabel("Revenue ($)")
 plt.tight_layout()
@@ -29,9 +29,36 @@ print("--- Exercise 2 ---")
 df['month'] = df['order_date'].dt.month
 monthly = df.groupby("month")["revenue"].sum().reset_index()
 print(monthly)
+plt.figure(figsize=(10,5))
+plt.plot(monthly["month"], monthly["revenue"], marker="o", linewidth=2, color="#006747")
+plt.title("Monthly Revenue Trend")
+plt.xticks(range(1, 13))
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.grid(True, linestyle="--", alpha=0.5)
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
+plt.show()
+average = monthly["revenue"].mean()
+peak = monthly.loc[monthly["revenue"].idxmax()]
+pct_above = ((peak["revenue"] - average) / average) * 100
+print(f"The peak month was Month {int(peak['month'])} (${peak['revenue']:,.2f}), which was {pct_above:.1f}% above average. (${average:,.2f})")
+# ^ The peak month was December, which was 26.2% above average.
 
 # --- Exercise 3 ---
 print("--- Exercise 3 ---")
+plt.figure(figsize=(10,5))
+plt.hist(df["revenue"], bins=20, color="#006747", edgecolor="#CFC493")
+plt.title("Order Size Distribution")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.show()
+print(f"Mean order size: ${df["revenue"].mean()}")
+print(f"Median order size: ${df["revenue"].median()}")
+# The order size distribution is right-skewed, which means a business analyst should choose the median as the large outlier would inflate
+# the mean.
 
 # --- Exercise 4 ---
 print("--- Exercise 4 ---")
