@@ -63,9 +63,21 @@ print(f"Median order size: ${df["revenue"].median()}")
 
 # --- Exercise 4 ---
 print("--- Exercise 4 ---")
+# Which product category does the business get the most revenue from?
+cat_rev = df.groupby("product_category")["revenue"].sum().reset_index().sort_values("revenue", ascending = False)
+plt.figure(figsize=(10, 5))
+plt.bar(cat_rev["product_category"], cat_rev["revenue"], color="#006747")
+plt.title("Total Revenue By Product Category")
+plt.xlabel("Category")
+plt.ylabel("Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.show()
+# The business gets the most revenue from the Electronics category.
 
 # --- Exercise 5 ---
 print("--- Exercise 5 ---")
+plt.figure(figsize=(10, 5))
 sns.barplot(data=by_region, x="region", y="revenue", color="#006747")
 plt.title("Total Revenue by Region")
 plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
