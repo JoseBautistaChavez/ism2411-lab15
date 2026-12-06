@@ -1,10 +1,12 @@
 # Self Assessment Questions
-# 1. 
-#    
-# 2. 
-#    
-# 3. 
-#    
+# 1. The charts are accurate, however, they don't mention any key findings, so next time I need to include them
+#    in the title.  
+# 2. Exercise 1: Out of all regions, the South drove the most revenue.
+#    Exercise 2: December drove $200,735.89 in revenue, which was 26.2% above average.
+#    Exercise 3: Order sizes vary greatly, which is why the median must be used to determine the average customer
+#                order rather than the mean, which would show a less reliable amount due to outliers.
+# 3. What I'll have to work more on is being able to provide findings using code to analyze values, averages, and
+#    most importantly, determine trends in the business.
 
 import pandas as pd
 import matplotlib.pyplot as plt
