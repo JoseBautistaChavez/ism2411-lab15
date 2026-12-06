@@ -13,6 +13,7 @@ df = pd.read_csv('data/clean_sales.csv', parse_dates = ["order_date"])
 print(df.head())
 
 # --- Exercise 1 ---
+# Which region generates the most revenue?
 print("--- Exercise 1 ---")
 print(df.groupby("region")["revenue"].sum().reset_index())
 by_region = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending = False)
@@ -26,6 +27,7 @@ plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
 plt.show()
 
 # --- Exercise 2 ---
+# What are trends in total revenue across months?
 print("--- Exercise 2 ---")
 df['month'] = df['order_date'].dt.month
 monthly = df.groupby("month")["revenue"].sum().reset_index()
@@ -47,6 +49,7 @@ print(f"The peak month was Month {int(peak['month'])} (${peak['revenue']:,.2f}),
 # ^ The peak month was December, which was 26.2% above average.
 
 # --- Exercise 3 ---
+# How are order sizes distributed for all sales?
 print("--- Exercise 3 ---")
 plt.figure(figsize=(10,5))
 plt.hist(df["revenue"], bins=20, color="#006747", edgecolor="#CFC493")
@@ -62,8 +65,8 @@ print(f"Median order size: ${df["revenue"].median()}")
 # the mean.
 
 # --- Exercise 4 ---
+# Which product category generates the most revenue?
 print("--- Exercise 4 ---")
-# Which product category does the business get the most revenue from?
 cat_rev = df.groupby("product_category")["revenue"].sum().reset_index().sort_values("revenue", ascending = False)
 plt.figure(figsize=(10, 5))
 plt.bar(cat_rev["product_category"], cat_rev["revenue"], color="#006747", edgecolor="#CFC493")
@@ -92,4 +95,4 @@ print(by_region.sort_values("aov", ascending=False))
 # The South region has the most orders, and the North region has the highest average order value.
 
 # --- Exercise 7 ---
-print("--- Exercise 7 ---")
+# Added business questions for Exercises 1-4.
