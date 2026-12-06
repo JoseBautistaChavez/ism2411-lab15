@@ -8,6 +8,7 @@
 
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 df = pd.read_csv('data/clean_sales.csv', parse_dates = ["order_date"])
 print(df.head())
 
@@ -65,6 +66,11 @@ print("--- Exercise 4 ---")
 
 # --- Exercise 5 ---
 print("--- Exercise 5 ---")
+sns.barplot(data=by_region, x="region", y="revenue", color="#006747")
+plt.title("Total Revenue by Region")
+plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
+plt.show()
+# Seaborn automatically adds the x and y axis labels from column names and can be set up simpler with less code.
 
 # --- Exercise 6 ---
 print("--- Exercise 6 ---")
